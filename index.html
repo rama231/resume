@@ -4,543 +4,517 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rama Kant Bhargava — QA Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #0d1f35;
-    --navy-mid: #1a3557;
-    --accent: #2e75b6;
-    --accent-light: #5b9fd4;
-    --gold: #c8a96e;
-    --cream: #f8f5f0;
-    --cream-dark: #ede9e2;
-    --text: #1a1a2e;
-    --text-mid: #4a5568;
-    --text-light: #718096;
-    --white: #ffffff;
+    --sand:    #f5f0e8;
+    --sand2:   #ede7d9;
+    --sand3:   #e2d9c8;
+    --ivory:   #fdfaf5;
+    --brown:   #2c1a0e;
+    --brown2:  #4a2e18;
+    --caramel: #a0622a;
+    --caramel2:#c8843a;
+    --sage:    #4a6741;
+    --sage-l:  #eaf0e8;
+    --sage-b:  rgba(74,103,65,0.15);
+    --wine:    #6b2737;
+    --wine-l:  #f5eaec;
+    --slate:   #3a4a5c;
+    --slate-l: #eaeff5;
+    --muted:   #7a6e62;
+    --muted2:  #9c8f82;
+    --white:   #ffffff;
+    --border:  rgba(44,26,14,0.1);
+    --border2: rgba(44,26,14,0.06);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'Outfit', sans-serif;
-    background: var(--cream);
-    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    background: var(--ivory);
+    color: var(--brown);
     overflow-x: hidden;
-  }
-
-  /* ── NOISE TEXTURE OVERLAY ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1000;
-    opacity: 0.4;
+    font-weight: 300;
   }
 
   /* ── NAV ── */
   nav {
-    position: fixed; top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 1.2rem 3rem;
-    display: flex; justify-content: space-between; align-items: center;
-    background: rgba(248, 245, 240, 0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(200, 169, 110, 0.2);
+    position: sticky; top: 0; z-index: 99;
+    background: rgba(253,250,245,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
   }
-  .nav-logo {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.1rem;
-    color: var(--navy-mid);
-    letter-spacing: 0.5px;
+  .nav-brand {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--brown);
+    letter-spacing: 0.3px;
   }
-  .nav-links { display: flex; gap: 2rem; }
+  .nav-brand span { color: var(--caramel); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; }
   .nav-links a {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 500;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--text-mid);
+    color: var(--muted);
     text-decoration: none;
     transition: color 0.2s;
   }
-  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover { color: var(--caramel); }
 
   /* ── HERO ── */
   .hero {
-    min-height: 100vh;
+    background: var(--sand);
+    border-bottom: 1px solid var(--border);
+    padding: 7rem 4rem 6rem;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 420px;
+    gap: 5rem;
+    align-items: center;
     position: relative;
     overflow: hidden;
   }
-  .hero-left {
-    background: var(--navy);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 8rem 5rem 5rem 5rem;
-    position: relative;
-  }
-  .hero-left::after {
-    content: '';
+  .hero::before {
+    content: 'QA';
     position: absolute;
-    top: 0; right: -1px; bottom: 0;
-    width: 60px;
-    background: var(--navy);
-    clip-path: polygon(0 0, 100% 15%, 100% 85%, 0 100%);
+    right: -0.05em;
+    top: -0.1em;
+    font-family: 'Playfair Display', serif;
+    font-size: 22rem;
+    font-weight: 700;
+    color: rgba(44,26,14,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
   }
-  .hero-eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--gold);
+  .hero-kicker {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.68rem;
+    font-weight: 500;
     letter-spacing: 3px;
     text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    display: flex; align-items: center; gap: 10px;
+    color: var(--caramel);
+    margin-bottom: 1.6rem;
   }
-  .hero-eyebrow::before {
+  .hero-kicker::before {
     content: '';
-    display: block;
-    width: 30px; height: 1px;
-    background: var(--gold);
+    width: 32px; height: 1px;
+    background: var(--caramel);
   }
   .hero-name {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(2.8rem, 5vw, 4.2rem);
-    color: var(--white);
-    line-height: 1.1;
-    margin-bottom: 0.5rem;
+    font-family: 'Quicksand', sans-serif;
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--brown);
+    margin-bottom: 0.4rem;
   }
   .hero-name em {
     font-style: italic;
-    color: var(--gold);
+    font-weight: 400;
+    color: var(--caramel);
   }
-  .hero-title {
-    font-size: 0.9rem;
-    color: rgba(255,255,255,0.5);
-    font-weight: 300;
+  .hero-sub {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--muted);
     letter-spacing: 1px;
     margin-bottom: 2.5rem;
   }
-  .hero-tags {
+  .hero-pills {
     display: flex; flex-wrap: wrap; gap: 8px;
     margin-bottom: 3rem;
   }
-  .tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    padding: 5px 12px;
-    border: 1px solid rgba(200, 169, 110, 0.4);
-    color: var(--gold);
-    border-radius: 2px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+  .pill {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 5px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--brown2);
   }
+  .pill.p-sage  { background: var(--sage-l);  border-color: rgba(74,103,65,0.3);  color: var(--sage); }
+  .pill.p-wine  { background: var(--wine-l);  border-color: rgba(107,39,55,0.3);  color: var(--wine); }
+  .pill.p-slate { background: var(--slate-l); border-color: rgba(58,74,92,0.3);   color: var(--slate); }
   .hero-contact {
-    display: flex; flex-direction: column; gap: 8px;
+    display: flex; flex-direction: column; gap: 10px;
   }
-  .hero-contact a, .hero-contact span {
+  .contact-row {
+    display: flex; align-items: center; gap: 10px;
     font-size: 0.8rem;
-    color: rgba(255,255,255,0.55);
+    color: var(--muted);
     text-decoration: none;
-    display: flex; align-items: center; gap: 8px;
     transition: color 0.2s;
   }
-  .hero-contact a:hover { color: var(--gold); }
-  .contact-icon {
-    width: 14px; height: 14px;
-    background: rgba(200, 169, 110, 0.2);
-    border-radius: 2px;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 8px;
+  .contact-row:hover { color: var(--caramel); }
+  .contact-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--caramel2);
     flex-shrink: 0;
   }
 
-  .hero-right {
-    background: var(--cream);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 8rem 5rem 5rem 6rem;
+  /* hero right — stats card */
+  .hero-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
   }
-  .hero-summary-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--accent);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
+  .hero-card-top {
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border2);
   }
-  .hero-summary {
-    font-size: 1.05rem;
-    line-height: 1.85;
-    color: var(--text-mid);
-    font-weight: 300;
-    max-width: 460px;
-  }
-  .hero-summary strong {
+  .card-label {
+    font-size: 0.62rem;
     font-weight: 500;
-    color: var(--navy-mid);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted2);
+    margin-bottom: 0.8rem;
   }
-  .hero-stats {
+  .hero-summary-text {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .hero-summary-text strong {
+    font-weight: 500;
+    color: var(--brown2);
+  }
+  .stats-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    margin-top: 3rem;
-    border: 1px solid var(--cream-dark);
   }
-  .stat {
-    padding: 1.5rem;
-    background: var(--white);
-    border: 1px solid var(--cream-dark);
+  .stat-box {
+    padding: 1.4rem 2rem;
+    border-right: 1px solid var(--border2);
+    border-bottom: 1px solid var(--border2);
   }
-  .stat-num {
-    font-family: 'DM Serif Display', serif;
-    font-size: 2.2rem;
-    color: var(--navy-mid);
+  .stat-box:nth-child(even) { border-right: none; }
+  .stat-box:nth-child(3),
+  .stat-box:nth-child(4) { border-bottom: none; }
+  .stat-n {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--brown);
     line-height: 1;
   }
-  .stat-label {
-    font-size: 0.72rem;
-    color: var(--text-light);
-    margin-top: 5px;
+  .stat-n span { font-size: 1.2rem; color: var(--caramel); }
+  .stat-l {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    color: var(--muted2);
+    margin-top: 4px;
   }
 
   /* ── SECTIONS ── */
-  section { padding: 6rem 0; }
-  .container { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+  section { padding: 5.5rem 4rem; }
+  .sec-inner { max-width: 1080px; margin: 0 auto; }
 
-  .section-header {
-    display: flex; align-items: baseline; gap: 1.5rem;
-    margin-bottom: 3.5rem;
+  .sec-head {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-bottom: 3rem;
   }
-  .section-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--gold);
-    letter-spacing: 2px;
-  }
-  .section-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 2.2rem;
-    color: var(--navy);
+  .sec-title {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--brown);
     line-height: 1;
   }
-  .section-line {
-    flex: 1;
-    height: 1px;
-    background: var(--cream-dark);
-    margin-left: 1rem;
+  .sec-num {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--caramel);
   }
+  .sec-rule { flex: 1; height: 1px; background: var(--border); }
 
   /* ── SKILLS ── */
-  #skills { background: var(--white); }
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1px;
-    background: var(--cream-dark);
-    border: 1px solid var(--cream-dark);
-  }
-  .skill-card {
-    background: var(--white);
-    padding: 2rem;
-    transition: background 0.2s;
-  }
-  .skill-card:hover { background: #fafaf8; }
-  .skill-card-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.62rem;
-    color: var(--accent);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 0.8rem;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .skill-card-label::before {
-    content: '';
-    display: block;
-    width: 16px; height: 1px;
-    background: var(--accent);
-  }
-  .skill-items {
-    display: flex; flex-wrap: wrap; gap: 6px;
-  }
-  .skill-pill {
-    font-size: 0.75rem;
-    color: var(--navy-mid);
-    background: var(--cream);
-    border: 1px solid var(--cream-dark);
-    padding: 4px 10px;
-    border-radius: 2px;
-    font-weight: 400;
-  }
-  .skill-pill.highlight {
-    background: rgba(46, 117, 182, 0.08);
-    border-color: rgba(46, 117, 182, 0.3);
-    color: var(--accent);
-  }
-
-  /* ── EXPERIENCE ── */
-  #experience { background: var(--cream); }
-  .exp-list { display: flex; flex-direction: column; gap: 0; }
-  .exp-item {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 3rem;
-    padding: 3rem 0;
-    border-bottom: 1px solid var(--cream-dark);
-    position: relative;
-  }
-  .exp-item:first-child { padding-top: 0; }
-  .exp-meta { padding-top: 4px; }
-  .exp-dates {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
-    color: var(--gold);
-    letter-spacing: 1px;
-    margin-bottom: 0.5rem;
-  }
-  .exp-company {
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--accent);
-    margin-bottom: 0.2rem;
-  }
-  .exp-location {
-    font-size: 0.72rem;
-    color: var(--text-light);
-  }
-  .exp-role {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.4rem;
-    color: var(--navy);
-    margin-bottom: 1rem;
-  }
-  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .exp-bullets li {
-    font-size: 0.85rem;
-    color: var(--text-mid);
-    line-height: 1.65;
-    padding-left: 1.2rem;
-    position: relative;
-  }
-  .exp-bullets li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: var(--gold);
-    font-size: 0.75rem;
-  }
-  .exp-bullets li strong {
-    font-weight: 500;
-    color: var(--navy-mid);
-  }
-
-  /* ── PROJECTS ── */
-  #projects { background: var(--navy); }
-  #projects .section-title { color: var(--white); }
-  #projects .section-num { color: var(--gold); }
-  #projects .section-line { background: rgba(255,255,255,0.1); }
-
-  .projects-grid {
+  #skills { background: var(--white); border-bottom: 1px solid var(--border); }
+  .skills-wrap {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1px;
-    background: rgba(255,255,255,0.05);
-  }
-  .project-card {
-    background: var(--navy);
-    padding: 2.5rem;
-    border: 1px solid rgba(255,255,255,0.06);
-    transition: background 0.2s;
-    position: relative;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
     overflow: hidden;
   }
-  .project-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--gold), transparent);
-    opacity: 0;
-    transition: opacity 0.2s;
+  .sk-card {
+    background: var(--white);
+    padding: 2rem 2rem 2rem;
+    transition: background 0.15s;
   }
-  .project-card:hover { background: rgba(255,255,255,0.03); }
-  .project-card:hover::before { opacity: 1; }
-  .project-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: rgba(200,169,110,0.5);
-    letter-spacing: 2px;
+  .sk-card:hover { background: var(--ivory); }
+  .sk-cat {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--caramel);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sk-cat::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .sk-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sk-tag {
+    font-size: 0.72rem;
+    font-weight: 400;
+    padding: 4px 11px;
+    border-radius: 3px;
+    background: var(--sand);
+    border: 1px solid var(--border);
+    color: var(--brown2);
+  }
+  .sk-tag.hot {
+    background: #fdf3ea;
+    border-color: rgba(160,98,42,0.3);
+    color: var(--caramel);
+    font-weight: 500;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--ivory); border-bottom: 1px solid var(--border); }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 3.5rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border2);
+  }
+  .exp-item:first-child { padding-top: 0; }
+  .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .exp-left { padding-top: 6px; }
+  .exp-period {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--caramel);
+    margin-bottom: 0.5rem;
+  }
+  .exp-co {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--brown);
+    margin-bottom: 0.2rem;
+  }
+  .exp-loc {
+    font-size: 0.72rem;
+    color: var(--muted2);
+  }
+  .exp-role {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.1;
     margin-bottom: 1.2rem;
   }
-  .project-name {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.2rem;
-    color: var(--white);
+  .exp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .exp-list li {
+    font-size: 0.83rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--muted);
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .exp-list li::before {
+    content: '';
+    position: absolute; left: 0; top: 0.6em;
+    width: 5px; height: 1px;
+    background: var(--caramel2);
+  }
+  .exp-list li strong { font-weight: 500; color: var(--brown2); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--sand); border-bottom: 1px solid var(--border); }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .proj-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.2rem 2rem;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s;
+  }
+  .proj-card:hover { border-color: var(--caramel2); }
+  .proj-name {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.1;
     margin-bottom: 0.3rem;
   }
-  .project-type {
-    font-size: 0.72rem;
-    color: rgba(255,255,255,0.35);
-    margin-bottom: 1.5rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+  .proj-idx {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--muted2);
+    margin-bottom: 1.2rem;
   }
-  .project-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-  .project-bullets li {
+  .proj-type {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted2);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border2);
+  }
+  .proj-list { list-style: none; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .proj-list li {
     font-size: 0.78rem;
-    color: rgba(255,255,255,0.55);
-    line-height: 1.6;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--muted);
     padding-left: 1rem;
     position: relative;
   }
-  .project-bullets li::before {
+  .proj-list li::before {
     content: '›';
     position: absolute; left: 0;
-    color: var(--gold);
+    color: var(--caramel2);
+    font-weight: 400;
   }
-  .project-bullets li strong {
-    color: rgba(255,255,255,0.8);
-    font-weight: 500;
-  }
+  .proj-list li strong { font-weight: 500; color: var(--brown2); }
 
-  /* ── EDUCATION & CERTS ── */
-  #education { background: var(--cream); }
-  .edu-certs-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-  }
-  .edu-block-title {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--accent);
-    letter-spacing: 2px;
+  /* ── EDUCATION ── */
+  #education { background: var(--white); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .edu-section-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
+    color: var(--muted2);
     margin-bottom: 1.5rem;
-    padding-bottom: 0.8rem;
-    border-bottom: 1px solid var(--cream-dark);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
   }
-  .edu-entry {
-    padding: 1.5rem;
-    background: var(--white);
-    border: 1px solid var(--cream-dark);
-    margin-bottom: 1px;
+  .edu-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 1.4rem 1.6rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    margin-bottom: 2px;
+    background: var(--ivory);
   }
-  .edu-degree {
-    font-size: 0.9rem;
+  .edu-deg {
+    font-size: 0.85rem;
     font-weight: 500;
-    color: var(--navy-mid);
-    margin-bottom: 0.3rem;
+    color: var(--brown2);
+    margin-bottom: 0.25rem;
   }
-  .edu-school {
-    font-size: 0.78rem;
-    color: var(--text-light);
-    margin-bottom: 0.3rem;
+  .edu-school { font-size: 0.75rem; color: var(--muted2); }
+  .edu-yr {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--caramel);
+    white-space: nowrap;
+    margin-left: 1rem;
+    margin-top: 2px;
   }
-  .edu-year {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--gold);
-    letter-spacing: 1px;
+  .cert-row {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    margin-bottom: 2px;
+    background: var(--ivory);
+    transition: border-color 0.15s;
   }
-  .cert-entry {
-    display: flex; align-items: flex-start; gap: 1rem;
-    padding: 1.2rem 1.5rem;
-    background: var(--white);
-    border: 1px solid var(--cream-dark);
-    margin-bottom: 1px;
-  }
-  .cert-icon {
-    width: 32px; height: 32px;
-    background: rgba(46,117,182,0.08);
-    border: 1px solid rgba(46,117,182,0.2);
-    border-radius: 2px;
+  .cert-row:hover { border-color: var(--caramel2); }
+  .cert-badge {
+    width: 36px; height: 36px;
+    border-radius: 3px;
+    background: #fdf3ea;
+    border: 1px solid rgba(160,98,42,0.2);
     display: flex; align-items: center; justify-content: center;
-    font-size: 14px;
+    font-size: 16px;
     flex-shrink: 0;
   }
-  .cert-name {
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--navy-mid);
-    margin-bottom: 0.2rem;
-  }
-  .cert-issuer {
-    font-size: 0.72rem;
-    color: var(--text-light);
-  }
+  .cert-name { font-size: 0.82rem; font-weight: 500; color: var(--brown2); margin-bottom: 0.2rem; }
+  .cert-by   { font-size: 0.7rem; color: var(--muted2); }
 
   /* ── FOOTER ── */
   footer {
-    background: var(--navy);
-    padding: 3rem;
-    text-align: center;
-    border-top: 1px solid rgba(200,169,110,0.2);
+    background: var(--brown);
+    color: rgba(255,255,255,0.55);
+    padding: 3.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
   .footer-name {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.5rem;
-    color: var(--white);
-    margin-bottom: 0.5rem;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.9);
   }
-  .footer-sub {
-    font-size: 0.78rem;
-    color: rgba(255,255,255,0.35);
-    letter-spacing: 1px;
-  }
+  .footer-name em { font-style: italic; color: var(--caramel2); }
+  .footer-right { text-align: right; font-size: 0.75rem; line-height: 1.8; }
 
   /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(20px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-  .hero-left > * {
-    opacity: 0;
-    animation: fadeUp 0.7s ease forwards;
-  }
-  .hero-eyebrow  { animation-delay: 0.1s; }
-  .hero-name     { animation-delay: 0.25s; }
-  .hero-title    { animation-delay: 0.35s; }
-  .hero-tags     { animation-delay: 0.45s; }
-  .hero-contact  { animation-delay: 0.55s; }
-  .hero-right > * {
-    opacity: 0;
-    animation: fadeUp 0.7s ease forwards;
-  }
-  .hero-summary-label { animation-delay: 0.4s; }
-  .hero-summary       { animation-delay: 0.5s; }
-  .hero-stats         { animation-delay: 0.65s; }
+  .hero-kicker  { animation: riseIn 0.6s ease both 0.05s; }
+  .hero-name    { animation: riseIn 0.6s ease both 0.15s; }
+  .hero-sub     { animation: riseIn 0.6s ease both 0.25s; }
+  .hero-pills   { animation: riseIn 0.6s ease both 0.35s; }
+  .hero-contact { animation: riseIn 0.6s ease both 0.45s; }
+  .hero-card    { animation: riseIn 0.7s ease both 0.3s; }
 
   /* ── RESPONSIVE ── */
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; }
-    .hero-left { padding: 7rem 2rem 3rem; }
-    .hero-left::after { display: none; }
-    .hero-right { padding: 3rem 2rem; }
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; padding: 5rem 2rem 3rem; }
+    .hero::before { display: none; }
+    nav { padding: 0 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .skills-wrap { grid-template-columns: 1fr 1fr; }
     .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .edu-certs-grid { grid-template-columns: 1fr; }
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { gap: 1rem; }
-    .container { padding: 0 1.5rem; }
+    .proj-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2.5rem 1.5rem; }
+    .footer-right { text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .skills-wrap { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-  <div class="nav-logo">RK Bhargava</div>
+  <div class="nav-brand">Rama Kant <span>Bhargava</span></div>
   <div class="nav-links">
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
@@ -551,46 +525,48 @@
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">QA Engineer</div>
+  <div>
+    <div class="hero-kicker">QA Engineer &nbsp;·&nbsp; Mohali, Punjab</div>
     <h1 class="hero-name">Rama Kant<br><em>Bhargava</em></h1>
-    <p class="hero-title">Manual &amp; Automation · API Testing · SDET</p>
-    <div class="hero-tags">
-      <span class="tag">Selenium</span>
-      <span class="tag">Rest Assured</span>
-      <span class="tag">Postman</span>
-      <span class="tag">Java</span>
-      <span class="tag">TestNG</span>
-      <span class="tag">Jira</span>
-      <span class="tag">MySQL</span>
+    <p class="hero-sub">Manual &amp; Automation Testing &nbsp;·&nbsp; API Validation &nbsp;·&nbsp; SDET Track</p>
+    <div class="hero-pills">
+      <span class="pill p-sage">Selenium WebDriver</span>
+      <span class="pill p-wine">Rest Assured</span>
+      <span class="pill p-slate">Postman</span>
+      <span class="pill">Java</span>
+      <span class="pill">TestNG</span>
+      <span class="pill">MySQL</span>
+      <span class="pill">Jira</span>
+      <span class="pill">Agile / Scrum</span>
     </div>
     <div class="hero-contact">
-      <span><span class="contact-icon">📞</span>+91 9878616117</span>
-      <a href="mailto:ramakantbhargava50@gmail.com"><span class="contact-icon">✉</span>ramakantbhargava50@gmail.com</a>
-      <span><span class="contact-icon">📍</span>Mohali, Punjab</span>
+      <a class="contact-row" href="tel:+919878616117"><span class="contact-dot"></span>+91 9878616117</a>
+      <a class="contact-row" href="mailto:ramakantbhargava50@gmail.com"><span class="contact-dot"></span>ramakantbhargava50@gmail.com</a>
+      <span class="contact-row"><span class="contact-dot"></span>Mohali, Punjab</span>
     </div>
   </div>
-  <div class="hero-right">
-    <div class="hero-summary-label">About Me</div>
-    <p class="hero-summary">
-      Results-driven QA Engineer with <strong>3+ years of experience</strong> delivering quality across web and mobile applications in Agile environments. Proficient in end-to-end manual testing, <strong>REST API validation</strong> using Postman &amp; Rest Assured, and beginner-level automation with <strong>Selenium &amp; Java</strong>. Experienced across logistics, agri-tech, and POS domains.
-    </p>
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-num">3+</div>
-        <div class="stat-label">Years Experience</div>
+
+  <div class="hero-card">
+    <div class="hero-card-top">
+      <div class="card-label">Professional Summary</div>
+      <p class="hero-summary-text">Results-driven QA Engineer with <strong>3+ years of experience</strong> delivering quality across web &amp; mobile apps in Agile environments. Proficient in manual testing, <strong>REST API validation</strong> (Postman &amp; Rest Assured), and automation using <strong>Selenium &amp; Java</strong>. Domains: agri-tech, logistics, and POS.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-n">3<span>+</span></div>
+        <div class="stat-l">Years Exp.</div>
       </div>
-      <div class="stat">
-        <div class="stat-num">300+</div>
-        <div class="stat-label">Test Cases Written</div>
+      <div class="stat-box">
+        <div class="stat-n">300<span>+</span></div>
+        <div class="stat-l">Test Cases</div>
       </div>
-      <div class="stat">
-        <div class="stat-num">3</div>
-        <div class="stat-label">Domains Covered</div>
+      <div class="stat-box">
+        <div class="stat-n">3</div>
+        <div class="stat-l">Domains</div>
       </div>
-      <div class="stat">
-        <div class="stat-num">3</div>
-        <div class="stat-label">Certifications</div>
+      <div class="stat-box">
+        <div class="stat-n">3</div>
+        <div class="stat-l">Certifications</div>
       </div>
     </div>
   </div>
@@ -598,72 +574,72 @@
 
 <!-- SKILLS -->
 <section id="skills">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <h2 class="section-title">Core Skills</h2>
-      <div class="section-line"></div>
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="sec-num">01.</span>
+      <h2 class="sec-title">Core Skills</h2>
+      <div class="sec-rule"></div>
     </div>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-card-label">Testing</div>
-        <div class="skill-items">
-          <span class="skill-pill highlight">Manual Testing</span>
-          <span class="skill-pill">Functional</span>
-          <span class="skill-pill">Regression</span>
-          <span class="skill-pill">Smoke</span>
-          <span class="skill-pill">Sanity</span>
-          <span class="skill-pill">UI Testing</span>
-          <span class="skill-pill highlight">UAT</span>
+    <div class="skills-wrap">
+      <div class="sk-card">
+        <div class="sk-cat">Testing</div>
+        <div class="sk-tags">
+          <span class="sk-tag hot">Manual Testing</span>
+          <span class="sk-tag">Functional</span>
+          <span class="sk-tag">Regression</span>
+          <span class="sk-tag">Smoke</span>
+          <span class="sk-tag">Sanity</span>
+          <span class="sk-tag">UI Testing</span>
+          <span class="sk-tag hot">UAT</span>
         </div>
       </div>
-      <div class="skill-card">
-        <div class="skill-card-label">Automation</div>
-        <div class="skill-items">
-          <span class="skill-pill highlight">Selenium WebDriver</span>
-          <span class="skill-pill highlight">Java</span>
-          <span class="skill-pill">TestNG</span>
-          <span class="skill-pill">Maven</span>
+      <div class="sk-card">
+        <div class="sk-cat">Automation</div>
+        <div class="sk-tags">
+          <span class="sk-tag hot">Selenium WebDriver</span>
+          <span class="sk-tag hot">Java</span>
+          <span class="sk-tag">TestNG</span>
+          <span class="sk-tag">Maven</span>
         </div>
       </div>
-      <div class="skill-card">
-        <div class="skill-card-label">API Testing</div>
-        <div class="skill-items">
-          <span class="skill-pill highlight">Postman</span>
-          <span class="skill-pill highlight">Rest Assured (Java)</span>
-          <span class="skill-pill">GET / POST / PUT / DELETE</span>
-          <span class="skill-pill">JSON Schema Validation</span>
-          <span class="skill-pill">Status Code Assertions</span>
+      <div class="sk-card">
+        <div class="sk-cat">API Testing</div>
+        <div class="sk-tags">
+          <span class="sk-tag hot">Postman</span>
+          <span class="sk-tag hot">Rest Assured (Java)</span>
+          <span class="sk-tag">GET / POST / PUT / DELETE</span>
+          <span class="sk-tag">JSON Schema</span>
+          <span class="sk-tag">Status Code Assertions</span>
         </div>
       </div>
-      <div class="skill-card">
-        <div class="skill-card-label">Tools & Platforms</div>
-        <div class="skill-items">
-          <span class="skill-pill highlight">Jira</span>
-          <span class="skill-pill">Mentis</span>
-          <span class="skill-pill">Git / GitHub</span>
-          <span class="skill-pill">Eclipse</span>
-          <span class="skill-pill">Active Presenter</span>
-          <span class="skill-pill">MS Office</span>
+      <div class="sk-card">
+        <div class="sk-cat">Tools</div>
+        <div class="sk-tags">
+          <span class="sk-tag hot">Jira</span>
+          <span class="sk-tag">Mentis</span>
+          <span class="sk-tag">Git / GitHub</span>
+          <span class="sk-tag">Eclipse</span>
+          <span class="sk-tag">Active Presenter</span>
+          <span class="sk-tag">MS Office</span>
         </div>
       </div>
-      <div class="skill-card">
-        <div class="skill-card-label">Database</div>
-        <div class="skill-items">
-          <span class="skill-pill highlight">MySQL</span>
-          <span class="skill-pill">Data Validation</span>
-          <span class="skill-pill">Query-based Verification</span>
+      <div class="sk-card">
+        <div class="sk-cat">Database</div>
+        <div class="sk-tags">
+          <span class="sk-tag hot">MySQL</span>
+          <span class="sk-tag">Data Validation</span>
+          <span class="sk-tag">Query Verification</span>
         </div>
       </div>
-      <div class="skill-card">
-        <div class="skill-card-label">Documentation</div>
-        <div class="skill-items">
-          <span class="skill-pill">Test Cases</span>
-          <span class="skill-pill">Test Plans</span>
-          <span class="skill-pill">Bug Reports</span>
-          <span class="skill-pill">UAT Docs</span>
-          <span class="skill-pill highlight">User Manuals</span>
-          <span class="skill-pill">Training Guides</span>
+      <div class="sk-card">
+        <div class="sk-cat">Documentation</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Test Cases</span>
+          <span class="sk-tag">Test Plans</span>
+          <span class="sk-tag">Bug Reports</span>
+          <span class="sk-tag">UAT Docs</span>
+          <span class="sk-tag hot">User Manuals</span>
+          <span class="sk-tag">Training Guides</span>
         </div>
       </div>
     </div>
@@ -672,177 +648,174 @@
 
 <!-- EXPERIENCE -->
 <section id="experience">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <h2 class="section-title">Experience</h2>
-      <div class="section-line"></div>
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="sec-num">02.</span>
+      <h2 class="sec-title">Experience</h2>
+      <div class="sec-rule"></div>
     </div>
-    <div class="exp-list">
 
-      <div class="exp-item">
-        <div class="exp-meta">
-          <div class="exp-dates">June 2023 — Present</div>
-          <div class="exp-company">D2f Services Pvt Ltd</div>
-          <div class="exp-location">Mohali, Punjab</div>
-        </div>
-        <div>
-          <div class="exp-role">QA Engineer</div>
-          <ul class="exp-bullets">
-            <li>Designed, reviewed, and executed <strong>300+ test cases</strong> for web and mobile applications based on BRD/FRD requirements.</li>
-            <li>Conducted functional, regression, smoke, and UI testing across multiple release cycles in an <strong>Agile/Scrum</strong> environment.</li>
-            <li>Performed REST API testing using <strong>Postman</strong> and <strong>Rest Assured (Java)</strong>; validated status codes, response bodies, and JSON schema.</li>
-            <li>Identified, reported, and tracked defects in <strong>Jira</strong>; collaborated with developers to drive issues to closure.</li>
-            <li>Supported UAT and communicated test findings to business stakeholders.</li>
-            <li>Authored beginner-level automation scripts using <strong>Selenium WebDriver, Java, and TestNG</strong>.</li>
-            <li>Participated in sprint planning and requirement reviews to ensure thorough test coverage.</li>
-          </ul>
-        </div>
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-period">June 2023 — Present</div>
+        <div class="exp-co">D2f Services Pvt Ltd</div>
+        <div class="exp-loc">Mohali, Punjab</div>
       </div>
-
-      <div class="exp-item">
-        <div class="exp-meta">
-          <div class="exp-dates">Sep 2022 — June 2023</div>
-          <div class="exp-company">ANR Software Pvt Ltd</div>
-          <div class="exp-location">Noida, UP</div>
-        </div>
-        <div>
-          <div class="exp-role">QA Engineer</div>
-          <ul class="exp-bullets">
-            <li>Created comprehensive test cases from functional specifications and user stories.</li>
-            <li>Logged, tracked, and followed up on defects using <strong>Mentis</strong> until closure.</li>
-            <li>Participated in requirement review meetings; improved test coverage through collaborative analysis.</li>
-            <li>Supported UAT cycles and coordinated with the project team for smooth product releases.</li>
-          </ul>
-        </div>
+      <div>
+        <div class="exp-role">QA Engineer</div>
+        <ul class="exp-list">
+          <li>Designed, reviewed, and executed <strong>300+ test cases</strong> for web and mobile applications based on BRD/FRD requirements.</li>
+          <li>Conducted functional, regression, smoke, and UI testing across multiple release cycles in an <strong>Agile/Scrum</strong> environment.</li>
+          <li>Performed REST API testing using <strong>Postman</strong> and <strong>Rest Assured (Java)</strong>; validated status codes, response bodies, and JSON schema; verified backend data via <strong>MySQL</strong>.</li>
+          <li>Identified, reported, and tracked defects in <strong>Jira</strong>; collaborated with developers to drive issues to closure.</li>
+          <li>Supported UAT and communicated test findings to business stakeholders.</li>
+          <li>Authored beginner-level automation scripts using <strong>Selenium WebDriver, Java, and TestNG</strong>.</li>
+          <li>Participated in sprint planning and requirement reviews to ensure thorough test coverage.</li>
+        </ul>
       </div>
+    </div>
 
-      <div class="exp-item">
-        <div class="exp-meta">
-          <div class="exp-dates">Oct 2019 — Sep 2022</div>
-          <div class="exp-company">Coforge Pvt Ltd</div>
-          <div class="exp-location">Haryana</div>
-        </div>
-        <div>
-          <div class="exp-role">Customer Support Engineer</div>
-          <ul class="exp-bullets">
-            <li>Resolved customer technical issues via phone and email with high satisfaction rates.</li>
-            <li>Documented recurring issues and escalation patterns to support process improvements.</li>
-            <li>Collaborated with internal engineering teams to resolve user-reported problems.</li>
-          </ul>
-        </div>
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-period">Sep 2022 — June 2023</div>
+        <div class="exp-co">ANR Software Pvt Ltd</div>
+        <div class="exp-loc">Noida, UP</div>
       </div>
+      <div>
+        <div class="exp-role">QA Engineer</div>
+        <ul class="exp-list">
+          <li>Created comprehensive test cases from functional specifications and user stories.</li>
+          <li>Logged, tracked, and followed up on defects using <strong>Mentis</strong> until closure.</li>
+          <li>Participated in requirement review meetings; improved test coverage through collaborative analysis.</li>
+          <li>Supported UAT cycles and coordinated with the project team for smooth releases.</li>
+        </ul>
+      </div>
+    </div>
 
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-period">Oct 2019 — Sep 2022</div>
+        <div class="exp-co">Coforge Pvt Ltd</div>
+        <div class="exp-loc">Haryana</div>
+      </div>
+      <div>
+        <div class="exp-role">Customer Support Engineer</div>
+        <ul class="exp-list">
+          <li>Resolved customer technical issues via phone and email with high satisfaction rates.</li>
+          <li>Documented recurring issues and escalation patterns to support process improvements.</li>
+          <li>Collaborated with internal engineering teams to resolve user-reported problems.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- PROJECTS -->
 <section id="projects">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <h2 class="section-title">Key Projects</h2>
-      <div class="section-line"></div>
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="sec-num">03.</span>
+      <h2 class="sec-title">Key Projects</h2>
+      <div class="sec-rule"></div>
     </div>
-    <div class="projects-grid">
-
-      <div class="project-card">
-        <div class="project-num">Project / 01</div>
-        <div class="project-name">Agriwings</div>
-        <div class="project-type">Drone Spray Booking System</div>
-        <ul class="project-bullets">
-          <li>Tested farmer registration, drone booking, tracking &amp; notifications.</li>
-          <li>API testing via <strong>Postman</strong> &amp; <strong>Rest Assured (Java)</strong> — status codes, payloads, JSON schema.</li>
-          <li>Backend data validation via SQL queries.</li>
-          <li>Selenium WebDriver &amp; TestNG automation scripts.</li>
-          <li>Created comprehensive <strong>User Manual</strong> for onboarding &amp; field agents.</li>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-idx">Project — 01</div>
+        <div class="proj-name">Agriwings</div>
+        <div class="proj-type">Drone Spray Booking System</div>
+        <ul class="proj-list">
+          <li>End-to-end testing: farmer registration, booking, tracking &amp; notifications.</li>
+          <li>API testing via <strong>Postman</strong> &amp; <strong>Rest Assured (Java)</strong> — endpoints, status codes, JSON schema.</li>
+          <li>SQL-based backend data validation.</li>
+          <li>Selenium WebDriver + TestNG automation scripts.</li>
+          <li>Authored comprehensive <strong>User Manual</strong> for onboarding &amp; field agents.</li>
         </ul>
       </div>
-
-      <div class="project-card">
-        <div class="project-num">Project / 02</div>
-        <div class="project-name">Ship Rider</div>
-        <div class="project-type">Logistics Management System</div>
-        <ul class="project-bullets">
+      <div class="proj-card">
+        <div class="proj-idx">Project — 02</div>
+        <div class="proj-name">Ship Rider</div>
+        <div class="proj-type">Logistics Management System</div>
+        <ul class="proj-list">
           <li>Tested booking, DRS creation, dispatch &amp; last-mile delivery flows.</li>
           <li>Defect logging, retesting, and closure tracking in Jira.</li>
-          <li>Backend data integrity validation with SQL.</li>
+          <li>Backend data integrity validation with SQL queries.</li>
         </ul>
       </div>
-
-      <div class="project-card">
-        <div class="project-num">Project / 03</div>
-        <div class="project-name">Plum POS</div>
-        <div class="project-type">Restaurant Billing System</div>
-        <ul class="project-bullets">
-          <li>Tested order flow, billing, inventory &amp; reports on POS devices.</li>
+      <div class="proj-card">
+        <div class="proj-idx">Project — 03</div>
+        <div class="proj-name">Plum POS</div>
+        <div class="proj-type">Restaurant Billing System</div>
+        <ul class="proj-list">
+          <li>Tested order flow, billing, inventory &amp; reporting modules on POS devices.</li>
           <li>Edge case validation for billing and discount scenarios.</li>
           <li>Prepared <strong>user training documentation</strong> for POS staff onboarding.</li>
         </ul>
       </div>
-
     </div>
   </div>
 </section>
 
 <!-- EDUCATION & CERTS -->
 <section id="education">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">04</span>
-      <h2 class="section-title">Education &amp; Certifications</h2>
-      <div class="section-line"></div>
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="sec-num">04.</span>
+      <h2 class="sec-title">Education &amp; Certifications</h2>
+      <div class="sec-rule"></div>
     </div>
-    <div class="edu-certs-grid">
-
+    <div class="edu-grid">
       <div>
-        <div class="edu-block-title">Academic Background</div>
-        <div class="edu-entry">
-          <div class="edu-degree">B.Sc. Information Technology</div>
-          <div class="edu-school">Lovely Professional University</div>
-          <div class="edu-year">2020 — 2022</div>
+        <div class="edu-section-label">Academic Background</div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-deg">B.Sc. Information Technology</div>
+            <div class="edu-school">Lovely Professional University</div>
+          </div>
+          <div class="edu-yr">2020 – 2022</div>
         </div>
-        <div class="edu-entry">
-          <div class="edu-degree">Polytechnic Diploma</div>
-          <div class="edu-school">PSBTE &amp; Industrial Training</div>
-          <div class="edu-year">2014 — 2017</div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-deg">Polytechnic Diploma</div>
+            <div class="edu-school">PSBTE &amp; Industrial Training</div>
+          </div>
+          <div class="edu-yr">2014 – 2017</div>
         </div>
       </div>
-
       <div>
-        <div class="edu-block-title">Certifications</div>
-        <div class="cert-entry">
-          <div class="cert-icon">🎓</div>
+        <div class="edu-section-label">Certifications</div>
+        <div class="cert-row">
+          <div class="cert-badge">🎓</div>
           <div>
             <div class="cert-name">Automation Testing — Selenium &amp; Rest Assured</div>
-            <div class="cert-issuer">Uncodemy</div>
+            <div class="cert-by">Uncodemy</div>
           </div>
         </div>
-        <div class="cert-entry">
-          <div class="cert-icon">☕</div>
+        <div class="cert-row">
+          <div class="cert-badge">☕</div>
           <div>
             <div class="cert-name">Java Programming</div>
-            <div class="cert-issuer">Great Learning Academy</div>
+            <div class="cert-by">Great Learning Academy</div>
           </div>
         </div>
-        <div class="cert-entry">
-          <div class="cert-icon">🔬</div>
+        <div class="cert-row">
+          <div class="cert-badge">🔬</div>
           <div>
             <div class="cert-name">Selenium WebDriver + Java Fundamentals</div>
-            <div class="cert-issuer">Coursera</div>
+            <div class="cert-by">Coursera</div>
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-name">Rama Kant Bhargava</div>
-  <div class="footer-sub">QA Engineer · Mohali, Punjab · ramakantbhargava50@gmail.com</div>
+  <div class="footer-name">Rama Kant <em>Bhargava</em></div>
+  <div class="footer-right">
+    QA Engineer &nbsp;·&nbsp; Mohali, Punjab<br>
+    ramakantbhargava50@gmail.com &nbsp;·&nbsp; +91 9878616117
+  </div>
 </footer>
 
 </body>
